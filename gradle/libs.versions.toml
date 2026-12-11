@@ -59,6 +59,8 @@ jose4j = "0.9.6"
 httpclient = "4.5.14"
 orgJson = "20260522"
 snakeYaml = "2.4"
+mediarouterVersion = "1.8.1"
+playServicesCastFramework = "22.0.0"
 
 # DI
 dagger = "2.60.1"
@@ -85,6 +87,8 @@ profileinstaller = "1.4.1"
 
 
 [libraries]
+androidx-mediarouter = { group = "androidx.mediarouter", name = "mediarouter", version.ref = "mediarouterVersion" }
+play-services-cast-framework = { group = "com.google.android.gms", name = "play-services-cast-framework", version.ref = "playServicesCastFramework" }
 accompanist-drawablepainter = { module = "com.google.accompanist:accompanist-drawablepainter", version.ref = "accompanistDrawablepainter" }
 
 lifecycleprocess = { module = "androidx.lifecycle:lifecycle-process", version.ref = "lifecycleRuntimeKtx" }

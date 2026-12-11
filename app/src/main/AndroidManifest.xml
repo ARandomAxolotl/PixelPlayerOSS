@@ -265,6 +265,14 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
+        <service
+            android:name=".data.service.http.MediaFileHttpServerService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="false" />
+        <meta-data
+            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+            android:value="com.lostf1sh.pixelplayeross.data.service.cast.CastOptionsProvider" />
+
     </application>
 
 </manifest>
