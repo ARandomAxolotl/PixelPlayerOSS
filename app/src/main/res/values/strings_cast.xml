@@ -68,8 +68,6 @@
     <!-- Sleep Timer -->
     <string name="sleep_timer_title">Sleep timer</string>
     <string name="sleep_timer_zero_minutes_format">Timer</string>
-    <string name="sleep_timer_n_minutes_format">%1$d minutes</string>
-    <string name="sleep_timer_set_for_minutes_toast">Timer set for %1$d minutes.</string>
     <string name="sleep_timer_play_count_one_time">1 time</string>
     <plurals name="sleep_timer_play_count_n_times">
         <item quantity="one">%d time</item>
@@ -81,13 +79,6 @@
     <string name="sleep_timer_cd_switch_on">Switch on</string>
     <string name="sleep_timer_custom_time">Custom time</string>
     <string name="sleep_timer_cancel_timer">Cancel timer</string>
-    <string name="sleep_timer_display_eot">End of track</string>
-    <string name="sleep_timer_cancelled_toast">Timer cancelled.</string>
-    <string name="sleep_timer_eot_no_song_toast">Cannot enable end of track: no active song.</string>
-    <string name="sleep_timer_eot_song_changed_toast">End of track timer deactivated: song changed from %1$s to %2$s.</string>
-    <string name="sleep_timer_label_previous_track">Previous track</string>
-    <string name="sleep_timer_label_current_track">Current track</string>
-    <string name="sleep_timer_ui_set_custom_duration">Set custom duration</string>
 
     <!-- QueueBottomSheet -->
     <string name="queue_next_up_label">Next up</string>
@@ -142,13 +133,8 @@
     <!-- LyricsRepository -->
     <string name="lyrics_failed_to_search">Failed to search for lyrics</string>
     <string name="lyrics_failed_to_fetch_from_remote">Failed to fetch lyrics from remote</string>
-    <string name="lyrics_fetch_timeout">Connection timed out. Please check your internet connection.</string>
-    <string name="lyrics_network_error">Network error. Please check your internet connection.</string>
-    <string name="lyrics_server_error">Server error (code %d). Please try again later.</string>
     
     <!-- LyricsStateHolder -->
-    <string name="lyrics_already_available">Lyrics already available. Online fetch skipped.</string>
-    <string name="lyrics_embedded_already_available">Embedded lyrics already found. Online fetch skipped.</string>
     <string name="lyrics_local_lrc_already_available">Local (.lrc) lyrics already found. Online fetch skipped.</string>
 
     <!-- LyricsMoreBottomSheet -->
@@ -186,13 +172,9 @@
     <string name="lyrics_fetch_show_options_title">Show lyric options</string>
     <string name="lyrics_fetch_show_options_subtitle">Always open the picker instead of auto-applying the first match</string>
     <string name="lyrics_searching">Searching for lyrics…</string>
-    <string name="lyrics_not_found">Lyrics not found</string>
-    <string name="lyrics_custom_search_hint">We couldn\'t find lyrics automatically. You can edit the title or artist and try searching manually.</string>
     <string name="lyrics_custom_search_field_title">Song Title</string>
     <string name="lyrics_custom_search_field_artist">Artist (optional)</string>
     <string name="lyrics_found_n_matches_format">Found %d match(es)</string>
-    <string name="lyrics_synced_badge">SYNCED</string>
     <string name="lyrics_artist_album_line">%1$s • %2$s</string>
-    <string name="lyrics_provided_by">Lyrics provided by</string>
     <string name="lyrics_lrclib_uri">https://lrclib.net/</string>
 </resources>
