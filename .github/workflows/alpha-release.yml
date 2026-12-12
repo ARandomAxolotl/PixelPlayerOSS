@@ -79,7 +79,7 @@ jobs:
           } > keystore.properties
       - name: Check Gradle Plugin Portal
         run: |
-        curl -v --fail --show-error \
+          curl -v --fail --show-error \
           https://plugins.gradle.org/m2/org/gradle/toolchains/foojay-resolver-convention/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin/1.0.0/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin-1.0.0.pom
 
       - name: Build alpha release APKs
