@@ -29,6 +29,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PixelPlayerOSS"
+rootProject.name = "PixelPlayerMizu"
 include(":app")
 include(":baselineprofile")

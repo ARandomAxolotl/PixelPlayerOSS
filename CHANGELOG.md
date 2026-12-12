@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to PixelPlayerOSS will be documented in this file.
+All notable changes to PixelPlayerMizu will be documented in this file.
 
 ## [Unreleased]
 
@@ -159,7 +159,7 @@ All notable changes to PixelPlayerOSS will be documented in this file.
 ## [0.1.0] - 2026-06-09
 
 ### Initial release
-- First public FOSS release of PixelPlayerOSS, an OSS-focused Android music player.
+- First public FOSS release of PixelPlayerMizu, an OSS-focused Android music player.
 - Includes local music playback, playlists, favorites, lyrics, listening stats, dynamic Material 3 theming, widgets, and backup/restore.
 - Keeps self-hosted library support for Navidrome/Subsonic and Jellyfin, plus optional LRCLIB lyrics and Deezer artist artwork lookups.
 

@@ -27,10 +27,10 @@ class JellyfinApiService @Inject constructor(
 
     companion object {
         private const val TAG = "JellyfinApi"
-        private const val CLIENT_NAME = "PixelPlayerOSS"
+        private const val CLIENT_NAME = "PixelPlayerMizu"
         private const val CLIENT_VERSION = "1.0"
         private const val DEVICE_NAME = "Android"
-        private const val DEVICE_ID = "PixelPlayerOSS-Android"
+        private const val DEVICE_ID = "PixelPlayerMizu-Android"
     }
 
     @Volatile
