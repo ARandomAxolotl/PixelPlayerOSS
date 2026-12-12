@@ -37,19 +37,19 @@ Package name: `com.lostf1sh.pixelplayeross`
 
 ## Why This Exists
 
-PixelPlayerOSS keeps the player FOSS-oriented and removes integrations that are not part of that direction.
+PixelPlayerOSS maintains an enhanced player base with broad playback, self-hosted sources, and external integrations.
 
-Removed integrations include Telegram, NetEase, QQ Music, Google Drive, Gemini, Cast, Wear OS, Play Store billing, Firebase, Crashlytics, and Google Play Services runtime dependencies.
+Removed integrations include Gemini, Wear OS, Play Store billing, Firebase, and Crashlytics.
 
-Cloud playback is limited to self-hosted sources: Navidrome/Subsonic and Jellyfin.
+Cloud and remote playback supports Navidrome/Subsonic, Jellyfin, Google Drive, Telegram, NetEase, QQ Music, and Google Cast.
 
 ## Features
 
 | Area | Highlights |
 | --- | --- |
-| Playback | Media3 playback engine, FFmpeg support, gapless playback, crossfade, custom transitions, queue controls, shuffle, repeat, sleep timer, external file playback |
+| Playback | Media3 playback engine, FFmpeg support, gapless playback, crossfade, custom transitions, queue controls, shuffle, repeat, sleep timer, external file playback, Google Cast support |
 | Library | Local scanning for MP3, FLAC, AAC, OGG, WAV, M4A, albums, artists, genres, folders, favorites, playlists, stats, metadata editing |
-| Self-hosted | Navidrome/Subsonic and Jellyfin login, sync, streaming, artwork, and app-private offline downloads |
+| Remote & Cloud | Navidrome/Subsonic, Jellyfin, Google Drive, Telegram, NetEase Cloud Music, QQ Music integration, streaming, and offline downloads |
 | Lyrics | Embedded lyrics, local `.lrc` files, lyrics import/editing, optional LRCLIB lookup |
 | Artwork | Local artwork, album-art palette extraction, optional Deezer artist image lookup |
 | Metadata | On-demand MusicBrainz matching for recording, release, and artist identifiers |
