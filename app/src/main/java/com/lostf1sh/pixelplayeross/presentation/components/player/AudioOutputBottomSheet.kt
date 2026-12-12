@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Devices
@@ -44,6 +45,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +65,7 @@ import com.lostf1sh.pixelplayeross.presentation.viewmodel.AudioOutputDevice
 import com.lostf1sh.pixelplayeross.presentation.viewmodel.AudioOutputKind
 import com.lostf1sh.pixelplayeross.presentation.viewmodel.AudioOutputViewModel
 import com.lostf1sh.pixelplayeross.ui.theme.RoundedSans
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 /** Lets the user pick which connected output (speaker, wired, USB, Bluetooth) plays the app's audio. */
@@ -71,10 +74,12 @@ import timber.log.Timber
 internal fun AudioOutputBottomSheet(
     sheetState: SheetState,
     onDismiss: () -> Unit,
+    onGoogleCastClick: () -> Unit,
     viewModel: AudioOutputViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val outputs by viewModel.outputs.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
 
     DisposableEffect(viewModel) {
         viewModel.setPickerActive(true)
@@ -114,9 +119,63 @@ internal fun AudioOutputBottomSheet(
                 onSelectOutput = viewModel::selectOutput
             )
 
+            GoogleCastRow(
+                onClick = {
+                    scope.launch {
+                        sheetState.hide()
+                        onDismiss()
+                        onGoogleCastClick()
+                    }
+                }
+            )
+
             MoreDevicesRow(onClick = { openSystemOutputSwitcher(context) })
 
             Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}
+
+@Composable
+private fun GoogleCastRow(onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = colors.surfaceContainer),
+        shape = RoundedCornerShape(24.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(14.dp)
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(colors.primaryContainer, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Cast,
+                    contentDescription = null,
+                    tint = colors.onPrimaryContainer,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            Text(
+                text = stringResource(R.string.player_audio_output_google_cast),
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                modifier = Modifier.weight(1f)
+            )
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                contentDescription = null,
+                tint = colors.onSurfaceVariant,
+                modifier = Modifier.size(18.dp)
+            )
         }
     }
 }

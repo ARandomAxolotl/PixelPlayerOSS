@@ -130,6 +130,7 @@ import androidx.media3.common.util.UnstableApi
 import com.lostf1sh.pixelplayeross.R
 import com.lostf1sh.pixelplayeross.data.model.Artist
 import com.lostf1sh.pixelplayeross.data.model.Song
+import com.lostf1sh.pixelplayeross.presentation.components.CastBottomSheet
 import com.lostf1sh.pixelplayeross.data.preferences.AlbumArtQuality
 import com.lostf1sh.pixelplayeross.data.preferences.CarouselStyle
 import com.lostf1sh.pixelplayeross.data.preferences.FullPlayerLoadingTweaks
@@ -260,7 +261,16 @@ fun FullPlayerContent(
     var showArtistPicker by rememberSaveable { mutableStateOf(false) }
     var showSaveBookmarkDialog by rememberSaveable { mutableStateOf(false) }
     var showAudioOutputSheet by rememberSaveable { mutableStateOf(false) }
+    var showCastBottomSheet by rememberSaveable { mutableStateOf(false) }
+    var openCastAfterOutputSheet by remember { mutableStateOf(false) }
     val bookmarksViewModel: AudioBookmarksViewModel = hiltViewModel()
+
+    LaunchedEffect(showAudioOutputSheet, openCastAfterOutputSheet) {
+        if (!showAudioOutputSheet && openCastAfterOutputSheet) {
+            openCastAfterOutputSheet = false
+            showCastBottomSheet = true
+        }
+    }
     
     val lyricsSearchUiState by playerViewModel.lyricsSearchUiState.collectAsStateWithLifecycle()
 
@@ -1052,7 +1062,17 @@ fun FullPlayerContent(
     if (showAudioOutputSheet) {
         AudioOutputBottomSheet(
             sheetState = rememberModalSheetState(skipPartiallyExpanded = true),
-            onDismiss = { showAudioOutputSheet = false }
+            onDismiss = { showAudioOutputSheet = false },
+            onGoogleCastClick = {
+                openCastAfterOutputSheet = true
+                showAudioOutputSheet = false
+            }
+        )
+    }
+    if (showCastBottomSheet) {
+        CastBottomSheet(
+            playerViewModel = playerViewModel,
+            onDismiss = { showCastBottomSheet = false }
         )
     }
 }
