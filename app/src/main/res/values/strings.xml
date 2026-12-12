@@ -152,6 +152,7 @@
     <string name="player_playback_stopped_eot">Playback stopped: %1$s finished (End of Track).</string>
     <string name="player_default_track_title">Track</string>
     <string name="player_audio_output_title">Play on</string>
+    <string name="player_audio_output_google_cast">Google Cast</string>
     <string name="player_audio_output_this_phone">This phone</string>
     <string name="player_audio_output_wired">Wired headphones</string>
     <string name="player_audio_output_unknown_device">Audio device</string>

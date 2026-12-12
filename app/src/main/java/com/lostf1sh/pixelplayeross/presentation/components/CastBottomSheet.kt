@@ -204,6 +204,7 @@ fun CastBottomSheet(
         missingPermissions = missingCastPermissions(context, requiredPermissions)
         if (missingPermissions.isEmpty()) {
             playerViewModel.refreshLocalConnectionInfo(refreshBluetoothDevices = true)
+            playerViewModel.refreshCastRoutes()
         }
     }
 
@@ -212,6 +213,7 @@ fun CastBottomSheet(
         missingPermissions = missingCastPermissions(context, requiredPermissions)
         if (missingPermissions.isEmpty()) {
             playerViewModel.refreshLocalConnectionInfo(refreshBluetoothDevices = true)
+            playerViewModel.refreshCastRoutes()
         }
     }
 
