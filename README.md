@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="assets/PixelPlayerOSS.svg" alt="App Icon" height="250"/>
+  <img src="assets/PixelPlayerMizu.svg" alt="App Icon" height="250"/>
 </p>
 
 <p align="center">
@@ -21,15 +21,15 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshot1.jpeg" alt="PixelPlayerOSS home screen" width="205"/>
-  <img src="assets/screenshot2.jpeg" alt="PixelPlayerOSS now playing screen" width="205"/>
-  <img src="assets/screenshot3.jpeg" alt="PixelPlayerOSS library screen" width="205"/>
-  <img src="assets/screenshot4.jpeg" alt="PixelPlayerOSS lyrics screen" width="205"/>
+  <img src="assets/screenshot1.jpeg" alt="PixelPlayerMizu home screen" width="205"/>
+  <img src="assets/screenshot2.jpeg" alt="PixelPlayerMizu now playing screen" width="205"/>
+  <img src="assets/screenshot3.jpeg" alt="PixelPlayerMizu library screen" width="205"/>
+  <img src="assets/screenshot4.jpeg" alt="PixelPlayerMizu lyrics screen" width="205"/>
 </p>
 
 ## What It Is
 
-PixelPlayerOSS is an Android music player maintained by [@lostf1sh](https://github.com/lostf1sh). It focuses on local playback, self-hosted music libraries, expressive Material 3 UI, and user-controlled online lookups.
+PixelPlayerMizu is an Android music player maintained by [@lostf1sh](https://github.com/lostf1sh). It focuses on local playback, self-hosted music libraries, expressive Material 3 UI, and user-controlled online lookups.
 
 The app works offline by default. Optional online services are disabled until you enable them in setup or settings.
 
@@ -37,7 +37,7 @@ Package name: `com.lostf1sh.pixelplayeross`
 
 ## Why This Exists
 
-PixelPlayerOSS maintains an enhanced player base with broad playback, self-hosted sources, and external integrations.
+PixelPlayerMizu maintains an enhanced player base with broad playback, self-hosted sources, and external integrations.
 
 Removed integrations include Gemini, Wear OS, Play Store billing, Firebase, and Crashlytics.
 
@@ -58,7 +58,7 @@ Cloud and remote playback supports Navidrome/Subsonic, Jellyfin, Google Drive, T
 
 ## Online Services
 
-PixelPlayerOSS separates offline playback from network lookups.
+PixelPlayerMizu separates offline playback from network lookups.
 
 | Service | Purpose | Default |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ Clone the repository:
 
 ```sh
 git clone https://github.com/PixelPlayerHQ/PixelPlayerOSS.git
-cd PixelPlayerOSS
+cd PixelPlayerMizu
 ```
 
 Build the debug APK:
@@ -119,7 +119,7 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :baselineprofile:generateBaseli
 
 ## Download
 
-PixelPlayerOSS is available on F-Droid:
+PixelPlayerMizu is available on F-Droid:
 
 <a href="https://f-droid.org/packages/com.lostf1sh.pixelplayeross/">
   <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">
@@ -153,7 +153,7 @@ Alpha builds are signed with a dedicated CI key, so they update over each other,
 
 ## Support
 
-If PixelPlayerOSS is useful to you, you can support ongoing development through [GitHub Sponsors](https://github.com/sponsors/lostf1sh).
+If PixelPlayerMizu is useful to you, you can support ongoing development through [GitHub Sponsors](https://github.com/sponsors/lostf1sh).
 
 ## Project Structure
 
@@ -206,10 +206,10 @@ Security policy: [SECURITY.md](SECURITY.md)
 
 ## License
 
-PixelPlayerOSS is licensed under the [GNU General Public License v3.0](LICENSE) (`SPDX-License-Identifier: GPL-3.0-or-later`).
+PixelPlayerMizu is licensed under the [GNU General Public License v3.0](LICENSE) (`SPDX-License-Identifier: GPL-3.0-or-later`).
 
 ```
-PixelPlayerOSS
+PixelPlayerMizu
 Copyright (C) 2026 Theo Vilardo
 
 This program is free software: you can redistribute it and/or modify
