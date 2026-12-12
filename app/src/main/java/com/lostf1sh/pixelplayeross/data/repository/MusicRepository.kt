@@ -11,6 +11,8 @@ import com.lostf1sh.pixelplayeross.data.model.SearchFilterType
 import com.lostf1sh.pixelplayeross.data.model.SearchHistoryItem
 import com.lostf1sh.pixelplayeross.data.model.SearchResultItem
 import com.lostf1sh.pixelplayeross.data.model.Song
+import com.lostf1sh.pixelplayeross.data.database.TelegramChannelEntity
+import com.lostf1sh.pixelplayeross.data.database.TelegramTopicEntity
 import kotlinx.coroutines.flow.Flow
 
 interface MusicRepository {
@@ -349,4 +351,28 @@ interface MusicRepository {
      * sessions where `Song.id` is a non-numeric source-specific string.
      */
     suspend fun getSongIdByContentUri(contentUri: String): Long?
+
+    fun getAllTelegramChannels(): Flow<List<TelegramChannelEntity>>
+
+    fun getAllTelegramTopics(): Flow<List<TelegramTopicEntity>>
+
+    suspend fun saveTelegramChannel(channel: TelegramChannelEntity)
+
+    suspend fun deleteTelegramChannel(chatId: Long)
+
+    suspend fun replaceTelegramSongsForChannel(chatId: Long, songs: List<Song>)
+
+    suspend fun replaceTelegramSongsForTopic(
+        chatId: Long,
+        threadId: Long,
+        songs: List<Song>
+    )
+
+    suspend fun replaceTopicsForChannel(chatId: Long, topics: List<TelegramTopicEntity>)
+
+    suspend fun saveTelegramTopics(chatId: Long, topics: List<TelegramTopicEntity>)
+
+    suspend fun saveTelegramSongs(songs: List<Song>)
+
+    suspend fun clearTelegramData()
 }

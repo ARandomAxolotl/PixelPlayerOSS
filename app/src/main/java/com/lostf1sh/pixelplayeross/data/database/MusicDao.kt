@@ -368,6 +368,26 @@ interface MusicDao {
     @Query("SELECT id FROM songs WHERE source_type = 6")
     suspend fun getAllJellyfinSongIds(): List<Long>
 
+    @Query("SELECT id FROM songs WHERE source_type = :sourceType")
+    suspend fun getSongIdsBySourceType(sourceType: Int): List<Long>
+
+    @Transaction
+    suspend fun deleteAllSongsBySourceType(sourceType: Int) {
+        deleteSongsAndRelatedData(getSongIdsBySourceType(sourceType))
+    }
+
+    suspend fun getAllNeteaseSongIds(): List<Long> = getSongIdsBySourceType(SourceType.NETEASE)
+
+    suspend fun clearAllNeteaseSongs() = deleteAllSongsBySourceType(SourceType.NETEASE)
+
+    suspend fun getAllGDriveSongIds(): List<Long> = getSongIdsBySourceType(SourceType.GDRIVE)
+
+    suspend fun clearAllGDriveSongs() = deleteAllSongsBySourceType(SourceType.GDRIVE)
+
+    suspend fun getAllQqMusicSongIds(): List<Long> = getSongIdsBySourceType(SourceType.QQMUSIC)
+
+    suspend fun clearAllQqMusicSongs() = deleteAllSongsBySourceType(SourceType.QQMUSIC)
+
     @Query("SELECT id, content_uri_string AS contentUriString FROM songs WHERE source_type = 6")
     suspend fun getAllJellyfinSongUriMappings(): List<SongIdUriMapping>
 

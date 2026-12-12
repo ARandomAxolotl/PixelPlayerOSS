@@ -181,6 +181,7 @@ fun PixelPlayerTheme(
                 if (darkTheme) DarkColorScheme else LightColorScheme
             }
         }
+
         colorSchemePairOverride != null -> {
             if (darkTheme) colorSchemePairOverride.dark else colorSchemePairOverride.light
         }
@@ -222,4 +223,9 @@ fun PixelPlayerTheme(
             content = content
         )
     }
+}
+
+@Composable
+fun PixelPlayTheme(content: @Composable () -> Unit) {
+    PixelPlayerTheme(content = content)
 }

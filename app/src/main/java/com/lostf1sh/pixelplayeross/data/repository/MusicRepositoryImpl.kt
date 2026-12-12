@@ -24,6 +24,9 @@ import com.lostf1sh.pixelplayeross.data.database.MusicDao
 import com.lostf1sh.pixelplayeross.data.database.PixelPlayerDatabase
 import com.lostf1sh.pixelplayeross.data.database.SearchHistoryDao
 import com.lostf1sh.pixelplayeross.data.database.SearchHistoryEntity
+import com.lostf1sh.pixelplayeross.data.database.TelegramChannelEntity
+import com.lostf1sh.pixelplayeross.data.database.TelegramSongEntity
+import com.lostf1sh.pixelplayeross.data.database.TelegramTopicEntity
 import com.lostf1sh.pixelplayeross.data.database.toAlbum
 import com.lostf1sh.pixelplayeross.data.database.toArtist
 import com.lostf1sh.pixelplayeross.data.database.toSearchHistoryItem
@@ -1146,5 +1149,106 @@ class MusicRepositoryImpl @Inject constructor(
         withContext(Dispatchers.IO) {
             musicDao.getSongIdByContentUri(contentUri)
         }
+
+    override fun getAllTelegramChannels(): Flow<List<TelegramChannelEntity>> =
+        database.telegramDao().getAllChannels()
+
+    override fun getAllTelegramTopics(): Flow<List<TelegramTopicEntity>> =
+        database.telegramDao().getAllTopics()
+
+    override suspend fun saveTelegramChannel(channel: TelegramChannelEntity) {
+        database.telegramDao().insertChannel(channel)
+    }
+
+    override suspend fun deleteTelegramChannel(chatId: Long) {
+        val dao = database.telegramDao()
+        dao.deleteSongsForChannel(chatId)
+        dao.deleteTopicsForChannel(chatId)
+        dao.deleteChannel(chatId)
+    }
+
+    override suspend fun replaceTelegramSongsForChannel(chatId: Long, songs: List<Song>) {
+        val dao = database.telegramDao()
+        val existingPaths = dao.getSongsForChannel(chatId).associate { it.id to it.filePath }
+        dao.deleteSongsForChannel(chatId)
+        val rows = songs.mapNotNull { it.toTelegramSongEntity(chatId, null, existingPaths) }
+        if (rows.isNotEmpty()) dao.insertSongs(rows)
+    }
+
+    override suspend fun replaceTelegramSongsForTopic(
+        chatId: Long,
+        threadId: Long,
+        songs: List<Song>
+    ) {
+        val dao = database.telegramDao()
+        val existingPaths = dao.getSongs(chatId, threadId).associate { it.id to it.filePath }
+        dao.deleteSongsForTopic(chatId, threadId)
+        val rows = songs.mapNotNull { it.toTelegramSongEntity(chatId, threadId, existingPaths) }
+        if (rows.isNotEmpty()) dao.insertSongs(rows)
+    }
+
+    override suspend fun replaceTopicsForChannel(chatId: Long, topics: List<TelegramTopicEntity>) {
+        val dao = database.telegramDao()
+        val retainedThreads = topics.mapTo(mutableSetOf()) { it.threadId }
+        dao.getTopicsForChannel(chatId)
+            .filterNot { it.threadId in retainedThreads }
+            .forEach { dao.deleteSongsForTopic(chatId, it.threadId) }
+        dao.deleteFlatSongsForChannel(chatId)
+        dao.deleteTopicsForChannel(chatId)
+        if (topics.isNotEmpty()) dao.insertTopics(topics.map { it.copy(chatId = chatId) })
+    }
+
+    override suspend fun saveTelegramTopics(chatId: Long, topics: List<TelegramTopicEntity>) {
+        if (topics.isNotEmpty()) {
+            database.telegramDao().insertTopics(topics.map { it.copy(chatId = chatId) })
+        }
+    }
+
+    override suspend fun saveTelegramSongs(songs: List<Song>) {
+        val dao = database.telegramDao()
+        val rows = songs.mapNotNull { song ->
+            val chatId = song.telegramChatId ?: return@mapNotNull null
+            val fileId = song.telegramFileId ?: return@mapNotNull null
+            val messageId = song.contentUriString.substringAfterLast('/').toLongOrNull()
+                ?: song.id.substringAfterLast('_').toLongOrNull()
+                ?: return@mapNotNull null
+            val existing = dao.getSongById(song.id)
+            TelegramSongEntity(
+                id = song.id,
+                chatId = chatId,
+                messageId = messageId,
+                fileId = fileId,
+                filePath = song.path.takeIf { it.isNotBlank() } ?: existing?.filePath,
+                threadId = existing?.threadId
+            )
+        }
+        if (rows.isNotEmpty()) dao.insertSongs(rows)
+    }
+
+    override suspend fun clearTelegramData() {
+        val dao = database.telegramDao()
+        dao.clearSongs()
+        dao.clearTopics()
+        dao.clearChannels()
+    }
+
+    private fun Song.toTelegramSongEntity(
+        chatId: Long,
+        threadId: Long?,
+        existingPaths: Map<String, String?>
+    ): TelegramSongEntity? {
+        val fileId = telegramFileId ?: return null
+        val messageId = contentUriString.substringAfterLast('/').toLongOrNull()
+            ?: id.substringAfterLast('_').toLongOrNull()
+            ?: return null
+        return TelegramSongEntity(
+            id = id,
+            chatId = chatId,
+            messageId = messageId,
+            fileId = fileId,
+            filePath = path.takeIf { it.isNotBlank() } ?: existingPaths[id],
+            threadId = threadId
+        )
+    }
 
 }

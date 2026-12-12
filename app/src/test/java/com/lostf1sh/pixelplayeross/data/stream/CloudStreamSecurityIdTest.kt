@@ -32,6 +32,18 @@ class CloudStreamSecurityIdTest {
     }
 
     @Test
+    fun `cloud provider song and file identifiers reject malformed values`() {
+        assertTrue(CloudStreamSecurity.validateGDriveFileId("1aB_-cD"))
+        assertFalse(CloudStreamSecurity.validateGDriveFileId("../private"))
+        assertTrue(CloudStreamSecurity.validateNeteaseSongId(123456789L))
+        assertFalse(CloudStreamSecurity.validateNeteaseSongId(0L))
+        assertTrue(CloudStreamSecurity.validateQqMusicSongMid("00abcXYZ"))
+        assertFalse(CloudStreamSecurity.validateQqMusicSongMid("invalid-mid"))
+        assertTrue(CloudStreamSecurity.validateTelegramFileId(1))
+        assertFalse(CloudStreamSecurity.validateTelegramFileId(0))
+    }
+
+    @Test
     fun `private and loopback ipv4 literals are detected`() {
         listOf(
             "10.0.0.1",

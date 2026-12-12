@@ -1,5 +1,6 @@
 package com.lostf1sh.pixelplayeross.data.database
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Entity
 import androidx.room.Index
@@ -247,7 +248,18 @@ data class TelegramSongEntity(
     val chatId: Long,
     val messageId: Long,
     val fileId: Int,
-    val filePath: String?
+    val filePath: String?,
+    val threadId: Long? = null
+)
+
+@Entity(tableName = "telegram_channels")
+data class TelegramChannelEntity(
+    @PrimaryKey val chatId: Long,
+    val title: String,
+    val username: String?,
+    val songCount: Int,
+    val lastSyncTime: Long,
+    val photoPath: String?
 )
 
 @Entity(tableName = "telegram_topics", indices = [Index(value = ["chatId"])])
@@ -256,14 +268,64 @@ data class TelegramTopicEntity(
     val chatId: Long,
     val threadId: Long,
     val name: String,
-    val iconEmoji: String?
+    val iconEmoji: String?,
+    @ColumnInfo(defaultValue = "0") val songCount: Int = 0,
+    @ColumnInfo(defaultValue = "0") val lastSyncTime: Long = 0L
 )
 
 @Dao
 interface TelegramDao {
-    @Query("SELECT * FROM telegram_songs WHERE fileId = :fileId LIMIT 1")
-    suspend fun getSongByFileId(fileId: Int): TelegramSongEntity?
+    @Query("SELECT * FROM telegram_channels ORDER BY title COLLATE NOCASE")
+    fun getAllChannels(): Flow<List<TelegramChannelEntity>>
+
+    @Query("SELECT * FROM telegram_topics ORDER BY name COLLATE NOCASE")
+    fun getAllTopics(): Flow<List<TelegramTopicEntity>>
+
+    @Query("SELECT * FROM telegram_topics WHERE chatId = :chatId")
+    suspend fun getTopicsForChannel(chatId: Long): List<TelegramTopicEntity>
+
+    @Query("SELECT * FROM telegram_songs WHERE chatId = :chatId AND threadId IS :threadId")
+    suspend fun getSongs(chatId: Long, threadId: Long?): List<TelegramSongEntity>
+
+    @Query("SELECT * FROM telegram_songs WHERE chatId = :chatId")
+    suspend fun getSongsForChannel(chatId: Long): List<TelegramSongEntity>
+
+    @Query("SELECT * FROM telegram_songs WHERE id = :songId")
+    suspend fun getSongById(songId: String): TelegramSongEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertChannel(channel: TelegramChannelEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertChannels(channels: List<TelegramChannelEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTopics(topics: List<TelegramTopicEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertSongs(songs: List<TelegramSongEntity>)
+
+    @Query("DELETE FROM telegram_channels WHERE chatId = :chatId")
+    suspend fun deleteChannel(chatId: Long)
+
+    @Query("DELETE FROM telegram_topics WHERE chatId = :chatId")
+    suspend fun deleteTopicsForChannel(chatId: Long)
+
+    @Query("DELETE FROM telegram_songs WHERE chatId = :chatId")
+    suspend fun deleteSongsForChannel(chatId: Long)
+
+    @Query("DELETE FROM telegram_songs WHERE chatId = :chatId AND threadId IS NULL")
+    suspend fun deleteFlatSongsForChannel(chatId: Long)
+
+    @Query("DELETE FROM telegram_songs WHERE chatId = :chatId AND threadId = :threadId")
+    suspend fun deleteSongsForTopic(chatId: Long, threadId: Long)
+
+    @Query("DELETE FROM telegram_channels")
+    suspend fun clearChannels()
+
+    @Query("DELETE FROM telegram_topics")
+    suspend fun clearTopics()
+
+    @Query("DELETE FROM telegram_songs")
+    suspend fun clearSongs()
 }

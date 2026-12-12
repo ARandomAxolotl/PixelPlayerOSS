@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lostf1sh.pixelplayeross.data.database.TelegramChannelEntity
 import com.lostf1sh.pixelplayeross.data.database.TelegramTopicEntity
-import com.lostf1sh.pixelplayeross.data.database.toTelegramEntityWithThread
 import com.lostf1sh.pixelplayeross.data.repository.MusicRepository
 import com.lostf1sh.pixelplayeross.data.telegram.TelegramRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -67,12 +66,6 @@ class TelegramDashboardViewModel @Inject constructor(
             } catch (e: Exception) {
                 _statusMessage.value = "Sync failed: ${e.message}"
             } finally {
-                // Guarantee the unified-table sync runs even if a forum topic loop
-                // threw partway. Without this, topic songs already committed to
-                // telegram_songs would stay invisible until an unrelated later sync.
-                // KEEP policy means this is a no-op while another sync is still in
-                // flight (in particular, never disturbs a full/rebuild).
-                runCatching { musicRepository.requestTelegramUnifiedSync() }
                 _isRefreshing.value = null
             }
         }
@@ -118,7 +111,6 @@ class TelegramDashboardViewModel @Inject constructor(
             musicRepository.replaceTelegramSongsForTopic(
                 chatId = channel.chatId,
                 threadId = topic.threadId,
-                topicName = topic.name,
                 songs = topicSongs
             )
 

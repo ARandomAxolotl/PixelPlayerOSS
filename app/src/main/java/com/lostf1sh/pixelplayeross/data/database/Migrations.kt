@@ -343,3 +343,25 @@ val MIGRATION_6_7 = object : Migration(6, 7) {
         )
     }
 }
+
+/** v7 -> v8: add Telegram channel metadata, topic sync metadata, and per-topic song ownership. */
+val MIGRATION_7_8 = object : Migration(7, 8) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            """
+                CREATE TABLE IF NOT EXISTS `telegram_channels` (
+                    `chatId` INTEGER NOT NULL,
+                    `title` TEXT NOT NULL,
+                    `username` TEXT,
+                    `songCount` INTEGER NOT NULL,
+                    `lastSyncTime` INTEGER NOT NULL,
+                    `photoPath` TEXT,
+                    PRIMARY KEY(`chatId`)
+                )
+            """.trimIndent()
+        )
+        db.addColumnIfMissing("telegram_topics", "songCount", "`songCount` INTEGER NOT NULL DEFAULT 0")
+        db.addColumnIfMissing("telegram_topics", "lastSyncTime", "`lastSyncTime` INTEGER NOT NULL DEFAULT 0")
+        db.addColumnIfMissing("telegram_songs", "threadId", "`threadId` INTEGER")
+    }
+}

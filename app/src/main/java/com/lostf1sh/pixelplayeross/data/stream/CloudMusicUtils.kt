@@ -1,5 +1,6 @@
 package com.lostf1sh.pixelplayeross.data.stream
 
+import org.json.JSONObject
 
 /**
  * Shared data class for bulk sync operations across cloud music repositories.
@@ -14,6 +15,13 @@ data class BulkSyncResult(
  * Shared utility functions for cloud music repositories.
  */
 object CloudMusicUtils {
+
+    fun jsonToMap(json: String): Map<String, String> {
+        val source = JSONObject(json)
+        return source.keys().asSequence().associateWith { key ->
+            source.optString(key)
+        }
+    }
 
     /** Split a raw artist string like "A, B & C" into individual names. */
     fun parseArtistNames(rawArtist: String): List<String> {
