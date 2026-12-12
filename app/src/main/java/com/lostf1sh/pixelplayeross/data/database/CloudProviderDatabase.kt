@@ -293,6 +293,9 @@ interface TelegramDao {
     @Query("SELECT * FROM telegram_songs WHERE id = :songId")
     suspend fun getSongById(songId: String): TelegramSongEntity?
 
+    @Query("SELECT * FROM telegram_songs WHERE fileId = :fileId LIMIT 1")
+    suspend fun getSongByFileId(fileId: Int): TelegramSongEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChannel(channel: TelegramChannelEntity)
 
