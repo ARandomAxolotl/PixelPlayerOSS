@@ -1,8 +1,8 @@
-package com.theveloper.pixelplay.data.qqmusic
+package com.lostf1sh.pixelplayeross.data.qqmusic
 
 import android.net.Uri
-import com.theveloper.pixelplay.data.stream.CloudStreamProxy
-import com.theveloper.pixelplay.data.stream.CloudStreamSecurity
+import com.lostf1sh.pixelplayeross.data.stream.CloudStreamProxy
+import com.lostf1sh.pixelplayeross.data.stream.CloudStreamSecurity
 import okhttp3.OkHttpClient
 import timber.log.Timber
 import javax.inject.Inject

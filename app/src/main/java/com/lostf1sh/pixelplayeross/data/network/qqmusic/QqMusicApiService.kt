@@ -1,4 +1,4 @@
-package com.theveloper.pixelplay.data.network.qqmusic
+package com.lostf1sh.pixelplayeross.data.network.qqmusic
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -45,8 +45,8 @@ class QqMusicApiService @Inject constructor(
                 return cookieStore[url.host] ?: emptyList()
             }
         })
-        .addInterceptor(com.theveloper.pixelplay.data.remote.qqmusic.QQMusicEncryptInterceptor(
-            com.theveloper.pixelplay.data.remote.qqmusic.QQSignGenerator(context)
+        .addInterceptor(com.lostf1sh.pixelplayeross.data.remote.qqmusic.QQMusicEncryptInterceptor(
+            com.lostf1sh.pixelplayeross.data.remote.qqmusic.QQSignGenerator(context)
         ))
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)

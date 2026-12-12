@@ -199,3 +199,147 @@ val MIGRATION_5_6 = object : Migration(5, 6) {
         )
     }
 }
+
+/** v6 -> v7: persist Netease, Google Drive, QQ Music, and Telegram cloud-library data. */
+val MIGRATION_6_7 = object : Migration(6, 7) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            """
+                CREATE TABLE IF NOT EXISTS `netease_playlists` (
+                    `id` INTEGER NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `coverUrl` TEXT,
+                    `songCount` INTEGER NOT NULL,
+                    `lastSyncTime` INTEGER NOT NULL,
+                    PRIMARY KEY(`id`)
+                )
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
+                CREATE TABLE IF NOT EXISTS `netease_songs` (
+                    `id` TEXT NOT NULL,
+                    `neteaseId` INTEGER NOT NULL,
+                    `playlistId` INTEGER NOT NULL,
+                    `title` TEXT NOT NULL,
+                    `artist` TEXT NOT NULL,
+                    `album` TEXT NOT NULL,
+                    `albumId` INTEGER NOT NULL,
+                    `duration` INTEGER NOT NULL,
+                    `albumArtUrl` TEXT,
+                    `mimeType` TEXT,
+                    `bitrate` INTEGER,
+                    `dateAdded` INTEGER NOT NULL,
+                    PRIMARY KEY(`id`)
+                )
+            """.trimIndent()
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_netease_songs_playlistId` " +
+                "ON `netease_songs` (`playlistId`)"
+        )
+        db.execSQL(
+            """
+                CREATE TABLE IF NOT EXISTS `gdrive_folders` (
+                    `id` TEXT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `songCount` INTEGER NOT NULL,
+                    `lastSyncTime` INTEGER NOT NULL,
+                    PRIMARY KEY(`id`)
+                )
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
+                CREATE TABLE IF NOT EXISTS `gdrive_songs` (
+                    `id` TEXT NOT NULL,
+                    `driveFileId` TEXT NOT NULL,
+                    `folderId` TEXT NOT NULL,
+                    `title` TEXT NOT NULL,
+                    `artist` TEXT NOT NULL,
+                    `album` TEXT NOT NULL,
+                    `albumId` INTEGER NOT NULL,
+                    `duration` INTEGER NOT NULL,
+                    `albumArtUrl` TEXT,
+                    `mimeType` TEXT,
+                    `bitrate` INTEGER,
+                    `fileSize` INTEGER NOT NULL,
+                    `dateAdded` INTEGER NOT NULL,
+                    `dateModified` INTEGER NOT NULL,
+                    PRIMARY KEY(`id`)
+                )
+            """.trimIndent()
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_gdrive_songs_folderId` " +
+                "ON `gdrive_songs` (`folderId`)"
+        )
+        db.execSQL(
+            """
+                CREATE TABLE IF NOT EXISTS `qqmusic_playlists` (
+                    `id` INTEGER NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `coverUrl` TEXT,
+                    `songCount` INTEGER NOT NULL,
+                    `lastSyncTime` INTEGER NOT NULL,
+                    PRIMARY KEY(`id`)
+                )
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
+                CREATE TABLE IF NOT EXISTS `qqmusic_songs` (
+                    `id` TEXT NOT NULL,
+                    `songMid` TEXT NOT NULL,
+                    `playlistId` INTEGER NOT NULL,
+                    `title` TEXT NOT NULL,
+                    `artist` TEXT NOT NULL,
+                    `album` TEXT NOT NULL,
+                    `albumMid` TEXT,
+                    `duration` INTEGER NOT NULL,
+                    `albumArtUrl` TEXT,
+                    `mimeType` TEXT,
+                    `bitrate` INTEGER,
+                    `dateAdded` INTEGER NOT NULL,
+                    PRIMARY KEY(`id`)
+                )
+            """.trimIndent()
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_qqmusic_songs_playlistId` " +
+                "ON `qqmusic_songs` (`playlistId`)"
+        )
+        db.execSQL(
+            """
+                CREATE TABLE IF NOT EXISTS `telegram_songs` (
+                    `id` TEXT NOT NULL,
+                    `chatId` INTEGER NOT NULL,
+                    `messageId` INTEGER NOT NULL,
+                    `fileId` INTEGER NOT NULL,
+                    `filePath` TEXT,
+                    PRIMARY KEY(`id`)
+                )
+            """.trimIndent()
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_telegram_songs_fileId` " +
+                "ON `telegram_songs` (`fileId`)"
+        )
+        db.execSQL(
+            """
+                CREATE TABLE IF NOT EXISTS `telegram_topics` (
+                    `id` TEXT NOT NULL,
+                    `chatId` INTEGER NOT NULL,
+                    `threadId` INTEGER NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `iconEmoji` TEXT,
+                    PRIMARY KEY(`id`)
+                )
+            """.trimIndent()
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_telegram_topics_chatId` " +
+                "ON `telegram_topics` (`chatId`)"
+        )
+    }
+}

@@ -20,15 +20,20 @@ import com.lostf1sh.pixelplayeross.PixelPlayerApplication
 import com.lostf1sh.pixelplayeross.data.database.AlbumArtThemeDao
 import com.lostf1sh.pixelplayeross.data.database.EngagementDao
 import com.lostf1sh.pixelplayeross.data.database.FavoritesDao
+import com.lostf1sh.pixelplayeross.data.database.GDriveDao
 import com.lostf1sh.pixelplayeross.data.database.LyricsDao
 import com.lostf1sh.pixelplayeross.data.database.LocalPlaylistDao
 import com.lostf1sh.pixelplayeross.data.database.ListenBrainzDao
+import com.lostf1sh.pixelplayeross.data.database.NeteaseDao
+import com.lostf1sh.pixelplayeross.data.database.QqMusicDao
+import com.lostf1sh.pixelplayeross.data.database.TelegramDao
 import com.lostf1sh.pixelplayeross.data.database.AudioBookmarkDao
 import com.lostf1sh.pixelplayeross.data.database.MIGRATION_1_2
 import com.lostf1sh.pixelplayeross.data.database.MIGRATION_2_3
 import com.lostf1sh.pixelplayeross.data.database.MIGRATION_3_4
 import com.lostf1sh.pixelplayeross.data.database.MIGRATION_4_5
 import com.lostf1sh.pixelplayeross.data.database.MIGRATION_5_6
+import com.lostf1sh.pixelplayeross.data.database.MIGRATION_6_7
 import com.lostf1sh.pixelplayeross.data.database.MusicDao
 import com.lostf1sh.pixelplayeross.data.database.OfflineTrackDao
 import com.lostf1sh.pixelplayeross.data.database.PixelPlayerDatabase
@@ -139,6 +144,7 @@ object AppModule {
                 MIGRATION_3_4,
                 MIGRATION_4_5,
                 MIGRATION_5_6,
+                MIGRATION_6_7,
             )
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
 
@@ -226,6 +232,22 @@ object AppModule {
     fun provideOfflineTrackDao(database: PixelPlayerDatabase): OfflineTrackDao {
         return database.offlineTrackDao()
     }
+
+    @Singleton
+    @Provides
+    fun provideNeteaseDao(database: PixelPlayerDatabase): NeteaseDao = database.neteaseDao()
+
+    @Singleton
+    @Provides
+    fun provideGDriveDao(database: PixelPlayerDatabase): GDriveDao = database.gDriveDao()
+
+    @Singleton
+    @Provides
+    fun provideQqMusicDao(database: PixelPlayerDatabase): QqMusicDao = database.qqMusicDao()
+
+    @Singleton
+    @Provides
+    fun provideTelegramDao(database: PixelPlayerDatabase): TelegramDao = database.telegramDao()
 
     @Provides
     @Singleton

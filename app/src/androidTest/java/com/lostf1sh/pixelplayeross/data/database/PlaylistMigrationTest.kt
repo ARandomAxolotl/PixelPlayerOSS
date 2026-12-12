@@ -49,6 +49,38 @@ class PlaylistMigrationTest {
         }
     }
 
+    @Test
+    @Throws(IOException::class)
+    fun migrationFromSixToSevenCreatesCloudProviderTables() {
+        migrationHelper.createDatabase(CLOUD_PROVIDER_DATABASE_NAME, 6).close()
+
+        migrationHelper.runMigrationsAndValidate(
+            name = CLOUD_PROVIDER_DATABASE_NAME,
+            version = 7,
+            validateDroppedTables = true,
+            MIGRATION_6_7,
+        ).use { database ->
+            val tables = database.query(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            ).use { cursor ->
+                buildSet {
+                    while (cursor.moveToNext()) add(cursor.getString(0))
+                }
+            }
+
+            assertThat(tables).containsAtLeast(
+                "netease_playlists",
+                "netease_songs",
+                "gdrive_folders",
+                "gdrive_songs",
+                "qqmusic_playlists",
+                "qqmusic_songs",
+                "telegram_songs",
+                "telegram_topics",
+            )
+        }
+    }
+
     private fun SupportSQLiteDatabase.playlistSongIds(playlistId: String): List<String> {
         return query(
             "SELECT song_id FROM playlist_songs WHERE playlist_id = ? ORDER BY sort_order",
@@ -62,5 +94,6 @@ class PlaylistMigrationTest {
 
     private companion object {
         const val DATABASE_NAME = "playlist-migration-test"
+        const val CLOUD_PROVIDER_DATABASE_NAME = "cloud-provider-migration-test"
     }
 }

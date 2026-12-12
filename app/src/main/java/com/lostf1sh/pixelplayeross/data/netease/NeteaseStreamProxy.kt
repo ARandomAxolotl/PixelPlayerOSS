@@ -1,7 +1,7 @@
-package com.theveloper.pixelplay.data.netease
+package com.lostf1sh.pixelplayeross.data.netease
 
-import com.theveloper.pixelplay.data.stream.CloudStreamProxy
-import com.theveloper.pixelplay.data.stream.CloudStreamSecurity
+import com.lostf1sh.pixelplayeross.data.stream.CloudStreamProxy
+import com.lostf1sh.pixelplayeross.data.stream.CloudStreamSecurity
 import okhttp3.OkHttpClient
 import javax.inject.Inject
 import javax.inject.Singleton

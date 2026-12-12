@@ -1,4 +1,4 @@
-package com.theveloper.pixelplay.data.network.netease
+package com.lostf1sh.pixelplayeross.data.network.netease
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

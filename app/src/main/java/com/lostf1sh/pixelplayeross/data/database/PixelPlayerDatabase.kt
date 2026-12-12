@@ -25,9 +25,17 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         JellyfinPlaylistEntity::class,
         ListenBrainzPendingListenEntity::class,
         AudioBookmarkEntity::class,
-        OfflineTrackEntity::class
+        OfflineTrackEntity::class,
+        NeteasePlaylistEntity::class,
+        NeteaseSongEntity::class,
+        GDriveFolderEntity::class,
+        GDriveSongEntity::class,
+        QqMusicPlaylistEntity::class,
+        QqMusicSongEntity::class,
+        TelegramSongEntity::class,
+        TelegramTopicEntity::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = true
 )
 abstract class PixelPlayerDatabase : RoomDatabase() {
@@ -44,6 +52,10 @@ abstract class PixelPlayerDatabase : RoomDatabase() {
     abstract fun listenBrainzDao(): ListenBrainzDao
     abstract fun audioBookmarkDao(): AudioBookmarkDao
     abstract fun offlineTrackDao(): OfflineTrackDao
+    abstract fun neteaseDao(): NeteaseDao
+    abstract fun gDriveDao(): GDriveDao
+    abstract fun qqMusicDao(): QqMusicDao
+    abstract fun telegramDao(): TelegramDao
 
     companion object {
         fun installFavoriteSyncTriggers(db: SupportSQLiteDatabase) {

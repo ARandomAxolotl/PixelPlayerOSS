@@ -1,10 +1,10 @@
-package com.theveloper.pixelplay.data.telegram
+package com.lostf1sh.pixelplayeross.data.telegram
 
-import com.theveloper.pixelplay.data.database.TelegramDao
-import com.theveloper.pixelplay.data.database.TelegramSongEntity
-import com.theveloper.pixelplay.data.database.TelegramTopicEntity
-import com.theveloper.pixelplay.data.model.Song
-import com.theveloper.pixelplay.data.preferences.PlaylistPreferencesRepository
+import com.lostf1sh.pixelplayeross.data.database.TelegramDao
+import com.lostf1sh.pixelplayeross.data.database.TelegramSongEntity
+import com.lostf1sh.pixelplayeross.data.database.TelegramTopicEntity
+import com.lostf1sh.pixelplayeross.data.model.Song
+import com.lostf1sh.pixelplayeross.data.preferences.PlaylistPreferencesRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.async

@@ -1,4 +1,4 @@
-package com.theveloper.pixelplay.data.remote.qqmusic
+package com.lostf1sh.pixelplayeross.data.remote.qqmusic
 
 import android.util.Base64
 import java.nio.ByteBuffer

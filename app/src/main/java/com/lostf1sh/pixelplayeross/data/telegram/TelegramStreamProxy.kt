@@ -1,7 +1,7 @@
-package com.theveloper.pixelplay.data.telegram
+package com.lostf1sh.pixelplayeross.data.telegram
 
-import com.theveloper.pixelplay.utils.LogUtils
-import com.theveloper.pixelplay.data.stream.CloudStreamSecurity
+import com.lostf1sh.pixelplayeross.utils.LogUtils
+import com.lostf1sh.pixelplayeross.data.stream.CloudStreamSecurity
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.engine.embeddedServer
