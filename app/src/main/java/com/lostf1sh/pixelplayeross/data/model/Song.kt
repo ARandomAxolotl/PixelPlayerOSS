@@ -37,6 +37,9 @@ data class Song(
     val sampleRate: Int?,
     val navidromeId: String? = null,
     val jellyfinId: String? = null,
+    val neteaseId: Long? = null,
+    val telegramChatId: Long? = null,
+    val telegramFileId: Int? = null,
 ) : Parcelable {
     /**
      * Returns the display string for artists.
@@ -87,7 +90,10 @@ data class Song(
                 bitrate = 0,
                 sampleRate = 0,
                 navidromeId = null,
-                jellyfinId = null
+                jellyfinId = null,
+                neteaseId = null,
+                telegramChatId = null,
+                telegramFileId = null
             )
         }
     }

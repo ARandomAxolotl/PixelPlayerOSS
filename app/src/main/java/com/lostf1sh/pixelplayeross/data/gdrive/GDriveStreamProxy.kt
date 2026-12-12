@@ -1,7 +1,7 @@
-package com.theveloper.pixelplay.data.gdrive
+package com.lostf1sh.pixelplayeross.data.gdrive
 
 import android.net.Uri
-import com.theveloper.pixelplay.data.stream.CloudStreamSecurity
+import com.lostf1sh.pixelplayeross.data.stream.CloudStreamSecurity
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.call

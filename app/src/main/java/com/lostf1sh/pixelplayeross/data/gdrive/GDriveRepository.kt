@@ -1,22 +1,22 @@
 @file:Suppress("DEPRECATION")
-package com.theveloper.pixelplay.data.gdrive
+package com.lostf1sh.pixelplayeross.data.gdrive
 
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
-import com.theveloper.pixelplay.data.database.AlbumEntity
-import com.theveloper.pixelplay.data.database.ArtistEntity
-import com.theveloper.pixelplay.data.database.GDriveDao
-import com.theveloper.pixelplay.data.database.GDriveFolderEntity
-import com.theveloper.pixelplay.data.database.GDriveSongEntity
-import com.theveloper.pixelplay.data.database.MusicDao
-import com.theveloper.pixelplay.data.database.SongArtistCrossRef
-import com.theveloper.pixelplay.data.database.SongEntity
-import com.theveloper.pixelplay.data.database.SourceType
-import com.theveloper.pixelplay.data.database.toSong
-import com.theveloper.pixelplay.data.model.Song
-import com.theveloper.pixelplay.data.stream.CloudMusicUtils
+import com.lostf1sh.pixelplayeross.data.database.AlbumEntity
+import com.lostf1sh.pixelplayeross.data.database.ArtistEntity
+import com.lostf1sh.pixelplayeross.data.database.GDriveDao
+import com.lostf1sh.pixelplayeross.data.database.GDriveFolderEntity
+import com.lostf1sh.pixelplayeross.data.database.GDriveSongEntity
+import com.lostf1sh.pixelplayeross.data.database.MusicDao
+import com.lostf1sh.pixelplayeross.data.database.SongArtistCrossRef
+import com.lostf1sh.pixelplayeross.data.database.SongEntity
+import com.lostf1sh.pixelplayeross.data.database.SourceType
+import com.lostf1sh.pixelplayeross.data.database.toSong
+import com.lostf1sh.pixelplayeross.data.model.Song
+import com.lostf1sh.pixelplayeross.data.stream.CloudMusicUtils
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow

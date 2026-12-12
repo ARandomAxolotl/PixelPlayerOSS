@@ -21,11 +21,19 @@ object SourceType {
     const val LOCAL = 0
     const val NAVIDROME = 5
     const val JELLYFIN = 6
+    const val NETEASE = 7
+    const val GDRIVE = 8
+    const val QQMUSIC = 9
+    const val TELEGRAM = 10
 
     /** Derive source type from a content URI string (fallback for migration / conversion). */
     fun fromContentUri(uri: String): Int = when {
         uri.startsWith("navidrome://") -> NAVIDROME
         uri.startsWith("jellyfin://") -> JELLYFIN
+        uri.startsWith("netease://") -> NETEASE
+        uri.startsWith("gdrive://") -> GDRIVE
+        uri.startsWith("qqmusic://") -> QQMUSIC
+        uri.startsWith("telegram://") -> TELEGRAM
         else -> LOCAL
     }
 }

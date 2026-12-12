@@ -1,4 +1,4 @@
-package com.theveloper.pixelplay.data.preferences
+package com.lostf1sh.pixelplayeross.data.preferences
 
 enum class TelegramTopicDisplayMode(val storageKey: String) {
     /** One combined playlist per channel; individual topic playlists are hidden. */

@@ -1,7 +1,7 @@
-package com.theveloper.pixelplay.data.telegram
+package com.lostf1sh.pixelplayeross.data.telegram
 
 import android.content.Context
-import com.theveloper.pixelplay.BuildConfig
+import com.lostf1sh.pixelplayeross.BuildConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
