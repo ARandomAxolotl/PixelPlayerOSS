@@ -36,6 +36,13 @@ val enableAbiSplits = providers.gradleProperty("pixelplayer.enableAbiSplits")
 val enableComposeCompilerReports = providers.gradleProperty("pixelplayer.enableComposeCompilerReports")
     .getOrElse("false")
     .toBoolean()
+val telegramApiId = providers.gradleProperty("TELEGRAM_API_ID")
+    .map { it.trim() }
+    .filter { it.isNotEmpty() }
+    .getOrElse("0")
+val telegramApiHash = providers.gradleProperty("TELEGRAM_API_HASH")
+    .map { it.trim() }
+    .getOrElse("")
 
 @Suppress("DEPRECATION")
 android {
@@ -83,6 +90,8 @@ android {
         targetSdk = 37
         versionCode = (project.findProperty("APP_VERSION_CODE") as? String)?.toInt() ?: 1
         versionName = (project.findProperty("APP_VERSION_NAME") as? String) ?: "1.0.0"
+        buildConfigField("int", "TELEGRAM_API_ID", telegramApiId)
+        buildConfigField("String", "TELEGRAM_API_HASH", "\"$telegramApiHash\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -219,6 +228,7 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.material)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.security.crypto)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)

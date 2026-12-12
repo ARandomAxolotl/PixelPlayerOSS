@@ -208,6 +208,7 @@ fun CastBottomSheet(
     }
 
     LaunchedEffect(Unit) {
+        playerViewModel.refreshTrackVolume()
         missingPermissions = missingCastPermissions(context, requiredPermissions)
         if (missingPermissions.isEmpty()) {
             playerViewModel.refreshLocalConnectionInfo(refreshBluetoothDevices = true)
@@ -1421,7 +1422,6 @@ private fun ActiveDeviceHero(
                         color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
                 }
-                val interactionSource = remember { MutableInteractionSource() }
                 Slider(
                     value = sliderValue.coerceIn(device.volumeRange.start, device.volumeRange.endInclusive),
                     onValueChange = { newValue ->
@@ -1438,28 +1438,6 @@ private fun ActiveDeviceHero(
                         onVolumeChange(newValue)
                     },
                     valueRange = device.volumeRange,
-                    track = { sliderState ->
-                        SliderDefaults.Track(
-                            sliderState = sliderState,
-                            modifier = Modifier
-                                .height(30.dp)
-                                .clip(RoundedCornerShape(12.dp)),
-                            colors = SliderDefaults.colors(
-                                activeTrackColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                                inactiveTrackColor = MaterialTheme.colorScheme.onTertiary.copy(alpha = 0.2f),
-                                thumbColor = MaterialTheme.colorScheme.onTertiary
-                            )
-                        )
-                    },
-                    thumb = { sliderState ->
-                        SliderDefaults.Thumb(
-                            modifier = Modifier
-                                .height(36.dp),
-                            interactionSource = interactionSource,
-                            sliderState = sliderState,
-                            colors = SliderDefaults.colors(thumbColor = MaterialTheme.colorScheme.onTertiaryContainer)
-                        )
-                    },
                     colors = SliderDefaults.colors(
                         activeTrackColor = MaterialTheme.colorScheme.tertiary,
                         inactiveTrackColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.2f),

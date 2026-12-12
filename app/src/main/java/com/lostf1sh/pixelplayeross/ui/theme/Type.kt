@@ -97,6 +97,10 @@ val RoundedSans: FontFamily
     @Composable @ReadOnlyComposable
     get() = if (LocalUseSystemFont.current) FontFamily.Default else BundledRoundedSans
 
+val GoogleSansRounded: FontFamily
+    @Composable @ReadOnlyComposable
+    get() = RoundedSans
+
 @Composable
 internal fun rememberDisplayFont(vararg keys: Any, bundledFont: () -> FontFamily): FontFamily =
     if (LocalUseSystemFont.current) FontFamily.Default else remember(*keys, calculation = bundledFont)

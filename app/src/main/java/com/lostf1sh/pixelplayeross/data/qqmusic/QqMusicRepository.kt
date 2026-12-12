@@ -704,8 +704,6 @@ class QqMusicRepository @Inject constructor(
                     mimeType = qqSong.mimeType,
                     bitrate = qqSong.bitrate,
                     sampleRate = null,
-                    telegramChatId = null,
-                    telegramFileId = null,
                     sourceType = SourceType.QQMUSIC
                 )
             )

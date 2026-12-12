@@ -16,6 +16,8 @@ object CloudStreamSecurity {
     private const val MAX_RANGE_VALUE_BYTES = 8L * 1024L * 1024L * 1024L
 
     private const val MAX_NAVIDROME_SONG_ID_LENGTH = 1024
+    private val CLOUD_FILE_ID_REGEX = Regex("^[A-Za-z0-9_-]{1,256}$")
+    private val QQMUSIC_SONG_MID_REGEX = Regex("^[A-Za-z0-9]{1,64}$")
     private val JELLYFIN_ITEM_ID_REGEX = Regex("^[A-Za-z0-9]{1,100}$")
     private val FORBIDDEN_HOSTS = setOf("localhost", "127.0.0.1", "0.0.0.0", "::1", "[::1]")
     private val LOCAL_SERVER_DNS_SUFFIXES =
@@ -52,6 +54,14 @@ object CloudStreamSecurity {
             songId.none { it.isISOControl() }
 
     fun validateJellyfinItemId(itemId: String): Boolean = JELLYFIN_ITEM_ID_REGEX.matches(itemId)
+
+    fun validateGDriveFileId(fileId: String): Boolean = CLOUD_FILE_ID_REGEX.matches(fileId)
+
+    fun validateNeteaseSongId(songId: Long): Boolean = songId > 0L
+
+    fun validateQqMusicSongMid(songMid: String): Boolean = QQMUSIC_SONG_MID_REGEX.matches(songMid)
+
+    fun validateTelegramFileId(fileId: Int): Boolean = fileId > 0
 
     fun validateRangeHeader(rawHeader: String?): RangeHeaderValidation {
         if (rawHeader.isNullOrBlank()) {

@@ -458,8 +458,6 @@ class GDriveRepository @Inject constructor(
                     mimeType = gdriveSong.mimeType,
                     bitrate = gdriveSong.bitrate,
                     sampleRate = null,
-                    telegramChatId = null,
-                    telegramFileId = null,
                     sourceType = SourceType.GDRIVE
                 )
             )

@@ -288,6 +288,9 @@ class PlayerViewModel @Inject constructor(
     private val playlistDismissUndoStateHolder: PlaylistDismissUndoStateHolder,
     private val playbackStateHolder: PlaybackStateHolder,
     private val connectivityStateHolder: ConnectivityStateHolder,
+    private val castStateHolder: CastStateHolder,
+    private val castRouteStateHolder: CastRouteStateHolder,
+    private val castTransferStateHolder: CastTransferStateHolder,
     private val sleepTimerStateHolder: SleepTimerStateHolder,
     private val searchStateHolder: SearchStateHolder,
     private val libraryStateHolder: LibraryStateHolder,
@@ -877,6 +880,46 @@ class PlayerViewModel @Inject constructor(
     val bluetoothName: StateFlow<String?> = connectivityStateHolder.bluetoothName
     val bluetoothAudioDeviceStates: StateFlow<List<BluetoothAudioDeviceState>> = connectivityStateHolder.bluetoothAudioDeviceStates
     val bluetoothAudioDevices: StateFlow<List<String>> = connectivityStateHolder.bluetoothAudioDevices
+    val castRoutes = castStateHolder.castRoutes
+    val selectedRoute = castStateHolder.selectedRoute
+    val routeVolume = castStateHolder.routeVolume
+    val isRefreshingRoutes = castStateHolder.isRefreshingRoutes
+    val isRemotePlaybackActive = castStateHolder.isRemotePlaybackActive
+    val isCastConnecting = castStateHolder.isCastConnecting
+    private val _trackVolume = MutableStateFlow(1f)
+    val trackVolume: StateFlow<Float> = _trackVolume.asStateFlow()
+
+    fun refreshLocalConnectionInfo(refreshBluetoothDevices: Boolean = false) {
+        connectivityStateHolder.refreshLocalConnectionInfo(refreshBluetoothDevices)
+    }
+
+    fun refreshCastRoutes() {
+        castRouteStateHolder.refreshCastRoutes(viewModelScope)
+    }
+
+    fun selectRoute(route: androidx.mediarouter.media.MediaRouter.RouteInfo) {
+        castRouteStateHolder.selectRoute(route) { message ->
+            viewModelScope.launch { _toastEvents.emit(message) }
+        }
+    }
+
+    fun disconnect() {
+        castRouteStateHolder.disconnect()
+    }
+
+    fun setRouteVolume(volume: Int) {
+        castRouteStateHolder.setRouteVolume(volume)
+    }
+
+    fun setTrackVolume(volume: Float) {
+        val clampedVolume = volume.coerceIn(0f, 1f)
+        dualPlayerEngine.masterPlayer.volume = clampedVolume
+        _trackVolume.value = clampedVolume
+    }
+
+    fun refreshTrackVolume() {
+        _trackVolume.value = dualPlayerEngine.masterPlayer.volume
+    }
 
 
 
@@ -893,6 +936,33 @@ class PlayerViewModel @Inject constructor(
         lyricsStateHolder.initialize(viewModelScope, lyricsLoadCallback, playbackStateHolder.stablePlayerState)
         playbackStateHolder.initialize(coroutineScope = viewModelScope)
         themeStateHolder.initialize(viewModelScope)
+        castTransferStateHolder.initialize(
+            scope = viewModelScope,
+            getCurrentQueue = { _playerUiState.value.currentPlaybackQueue.toList() },
+            updateQueue = { queue ->
+                _playerUiState.update { it.copy(currentPlaybackQueue = queue.toPlaybackQueue()) }
+            },
+            getSongsByIdMap = {
+                (
+                    _playerUiState.value.currentPlaybackQueue +
+                        listOfNotNull(playbackStateHolder.stablePlayerState.value.currentSong)
+                    ).associateBy { it.id }
+            },
+            onTransferBackComplete = {},
+            onSheetVisible = {},
+            onDisconnect = { castStateHolder.clearRemoteState() },
+            onCastError = { message ->
+                viewModelScope.launch { _toastEvents.emit(message) }
+            },
+            onSongChanged = { artworkUri ->
+                viewModelScope.launch {
+                    themeStateHolder.extractAndGenerateColorScheme(
+                        albumArtUriAsUri = artworkUri?.toUri(),
+                        currentSongUriString = artworkUri
+                    )
+                }
+            }
+        )
 
         viewModelScope.launch {
             val snapshot = runCatching {
@@ -4314,6 +4384,8 @@ class PlayerViewModel @Inject constructor(
         libraryStateHolder.onCleared(ownerScope)
         sleepTimerStateHolder.onCleared(ownerScope)
         connectivityStateHolder.onCleared(ownerScope)
+        castTransferStateHolder.onCleared()
+        castStateHolder.onCleared()
         queueUndoStateHolder.onCleared()
         playlistDismissUndoStateHolder.onCleared()
     }

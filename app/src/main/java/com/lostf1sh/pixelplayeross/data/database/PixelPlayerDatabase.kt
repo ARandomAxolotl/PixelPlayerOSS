@@ -32,10 +32,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         GDriveSongEntity::class,
         QqMusicPlaylistEntity::class,
         QqMusicSongEntity::class,
+        TelegramChannelEntity::class,
         TelegramSongEntity::class,
         TelegramTopicEntity::class
     ],
-    version = 7,
+    version = 8,
     exportSchema = true
 )
 abstract class PixelPlayerDatabase : RoomDatabase() {

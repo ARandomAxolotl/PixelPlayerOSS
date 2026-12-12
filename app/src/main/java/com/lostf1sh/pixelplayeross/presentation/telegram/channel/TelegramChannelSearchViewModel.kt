@@ -98,7 +98,6 @@ class TelegramChannelSearchViewModel @Inject constructor(
                 val chat = _foundChat.value ?: return@launch
 
                 val allSongs = telegramRepository.getAudioMessages(chatId)
-                musicRepository.replaceTelegramSongsForChannel(chatId, allSongs)
 
                 var localPhotoPath: String? = null
                 val photoFileId = chat.photo?.small?.id
@@ -120,8 +119,8 @@ class TelegramChannelSearchViewModel @Inject constructor(
 
                 if (isForum) {
                     val topics = telegramRepository.getForumTopics(chatId)
+                    musicRepository.replaceTopicsForChannel(chatId, topics)
                     if (topics.isNotEmpty()) {
-                        musicRepository.replaceTopicsForChannel(chatId, topics)
                         var totalSongs = 0
                         topics.forEach { topic ->
                             val topicSongs = telegramRepository.getAudioMessagesByTopic(chatId, topic.threadId)
@@ -129,7 +128,6 @@ class TelegramChannelSearchViewModel @Inject constructor(
                             musicRepository.replaceTelegramSongsForTopic(
                                 chatId = chatId,
                                 threadId = topic.threadId,
-                                topicName = topic.name,
                                 songs = topicSongs
                             )
                             musicRepository.saveTelegramTopics(chatId, listOf(
@@ -142,20 +140,16 @@ class TelegramChannelSearchViewModel @Inject constructor(
                         musicRepository.saveTelegramChannel(baseEntity.copy(songCount = totalSongs))
                         _statusMessage.value = "Success! $totalSongs songs across ${topics.size} topics added. You can close this window."
                     } else {
+                        musicRepository.replaceTelegramSongsForChannel(chatId, allSongs)
                         _statusMessage.value = "Success! ${allSongs.size} songs added to library. You can close this window."
                     }
                 } else {
+                    musicRepository.replaceTelegramSongsForChannel(chatId, allSongs)
                     _statusMessage.value = "Success! ${allSongs.size} songs added to library. You can close this window."
                 }
             } catch (e: Exception) {
                 _statusMessage.value = "Sync failed: ${e.message}"
             } finally {
-                // Guarantee the unified-table sync runs even if forum ingestion threw
-                // partway through the topic loop. Without this, topic songs persisted
-                // to telegram_songs before the failure would stay invisible until the
-                // next unrelated sync. KEEP policy means this is a no-op while another
-                // sync is still in flight.
-                runCatching { musicRepository.requestTelegramUnifiedSync() }
                 _songs.value = emptyList()
                 _isLoading.value = false
             }

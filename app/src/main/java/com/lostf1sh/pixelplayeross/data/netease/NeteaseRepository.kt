@@ -737,8 +737,6 @@ class NeteaseRepository @Inject constructor(
                     mimeType = neteaseSong.mimeType,
                     bitrate = neteaseSong.bitrate,
                     sampleRate = null,
-                    telegramChatId = null,
-                    telegramFileId = null,
                     artistsJson = serializeArtistRefs(neteaseArtistRefs),
                     sourceType = SourceType.NETEASE
                 )

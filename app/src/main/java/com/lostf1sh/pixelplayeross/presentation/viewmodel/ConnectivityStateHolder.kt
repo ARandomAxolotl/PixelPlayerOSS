@@ -237,6 +237,21 @@ class ConnectivityStateHolder @Inject constructor(
         updateAudioDevices()
     }
 
+    fun refreshLocalConnectionInfo(refreshBluetoothDevices: Boolean = false) {
+        updateWifiRadioState()
+        val capabilities = connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
+        _isWifiEnabled.value = capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+        if (_isWifiEnabled.value) {
+            updateWifiInfo()
+        } else {
+            _wifiName.value = null
+        }
+        if (refreshBluetoothDevices) {
+            updateBluetoothEnabledState()
+            updateAudioDevices()
+        }
+    }
+
     private fun updateWifiRadioState() {
         _isWifiRadioOn.value = wifiManager?.isWifiEnabled == true
     }
